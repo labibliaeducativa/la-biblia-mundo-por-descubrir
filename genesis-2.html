@@ -1,1 +1,633 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183653">
+<title>Génesis 2 | La Biblia: un mundo por descubrir</title>
+
+<style>
+:root {
+  --azul: #183653;
+  --dorado: #b89a61;
+  --marfil: #F3EBDD;
+  --vino: #713F43;
+  --gris: #354454;
+  --blanco: #ffffff;
+  --sombra: 0 8px 25px rgba(24,54,83,.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.78), transparent 38%),
+    radial-gradient(ellipse at 88% 28%, rgba(184,154,97,.10), transparent 32%),
+    linear-gradient(135deg, #eaf7f8 0%, #dff1f2 48%, #edf6f3 100%);
+  color: var(--gris);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: 18px 20px;
+  text-align: center;
+}
+
+header .marca {
+  color: #e4c990;
+  font-size: .83rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+header h1 {
+  font-size: 1.45rem;
+  margin-top: 5px;
+}
+
+header p {
+  font-family: Arial, sans-serif;
+  font-size: .85rem;
+  opacity: .85;
+}
+
+.contenedor {
+  width: min(100% - 32px, 900px);
+  margin: auto;
+}
+
+.portada {
+  background: linear-gradient(145deg, #183653, #354454);
+  color: white;
+  text-align: center;
+  padding: 65px 22px 55px;
+}
+
+.portada .etiqueta {
+  color: #e6c98d;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font: 700 .76rem Arial, sans-serif;
+}
+
+.portada h2 {
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  line-height: 1.15;
+  margin: 15px 0;
+}
+
+.portada .subtitulo {
+  font-size: 1.15rem;
+  color: #f1e5cf;
+}
+
+.portada .cita {
+  max-width: 570px;
+  margin: 28px auto 0;
+  padding: 15px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  font-style: italic;
+}
+
+.datos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+  font: .8rem Arial, sans-serif;
+}
+
+.datos span {
+  background: rgba(255,255,255,.12);
+  border-radius: 30px;
+  padding: 7px 13px;
+}
+
+.navegacion {
+  background: var(--marfil);
+  padding: 18px 12px;
+  border-bottom: 1px solid #e4dac9;
+}
+
+.navegacion .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.navegacion a {
+  background: white;
+  color: var(--azul);
+  border: 1px solid #e5d8c2;
+  border-radius: 25px;
+  padding: 8px 13px;
+  font: 700 .78rem Arial, sans-serif;
+}
+
+.navegacion a:hover {
+  background: var(--azul);
+  color: white;
+}
+
+main {
+  padding: 35px 0 55px;
+}
+
+.seccion {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 15px;
+  padding: 27px;
+  margin-bottom: 25px;
+  box-shadow: var(--sombra);
+  scroll-margin-top: 18px;
+}
+
+.numero {
+  color: var(--dorado);
+  font: 700 .75rem Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h3 {
+  color: var(--azul);
+  font-size: 1.65rem;
+  line-height: 1.3;
+  margin: 7px 0 17px;
+}
+
+h4 {
+  color: var(--azul);
+  font-size: 1.1rem;
+  margin: 20px 0 8px;
+}
+
+p {
+  margin: 10px 0;
+}
+
+ul, ol {
+  padding-left: 23px;
+  margin: 10px 0;
+}
+
+li {
+  margin: 6px 0;
+}
+
+.destacado {
+  background: var(--marfil);
+  border-left: 4px solid var(--dorado);
+  border-radius: 5px;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.destacado strong {
+  color: var(--azul);
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  margin: 17px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 440px;
+  font-size: .92rem;
+}
+
+th {
+  background: var(--azul);
+  color: white;
+  text-align: left;
+}
+
+th, td {
+  padding: 11px 12px;
+  border: 1px solid #e8e1d6;
+}
+
+tr:nth-child(even) td {
+  background: #faf8f3;
+}
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.paso {
+  background: var(--marfil);
+  text-align: center;
+  border-radius: 9px;
+  padding: 13px 5px;
+  color: var(--azul);
+  font: 700 .75rem Arial, sans-serif;
+}
+
+.paso span {
+  display: block;
+  color: var(--dorado);
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.pregunta {
+  border: 1px solid #e8e1d6;
+  border-radius: 10px;
+  padding: 17px;
+  margin: 15px 0;
+}
+
+.pregunta p {
+  font-weight: bold;
+  color: var(--azul);
+}
+
+.pregunta label {
+  display: block;
+  padding: 7px 4px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: .93rem;
+}
+
+.pregunta input {
+  margin-right: 8px;
+  accent-color: var(--azul);
+}
+
+.boton {
+  display: inline-block;
+  background: var(--azul);
+  color: white;
+  border: 0;
+  border-radius: 25px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font: 700 .9rem Arial, sans-serif;
+  margin-top: 10px;
+}
+
+.boton:hover {
+  background: var(--vino);
+}
+
+#resultado {
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 9px;
+  display: none;
+  background: var(--marfil);
+}
+
+.reflexion {
+  background: #f5eeee;
+  border-left: 4px solid var(--vino);
+  border-radius: 5px;
+  padding: 17px;
+  margin: 15px 0;
+}
+
+footer {
+  background: var(--azul);
+  color: white;
+  text-align: center;
+  padding: 28px 18px;
+  font-size: .88rem;
+}
+
+footer p {
+  margin: 5px;
+}
+
+footer a {
+  color: #e6c98d;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .seccion {
+    padding: 21px 17px;
+  }
+
+  .pasos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portada {
+    padding: 48px 17px;
+  }
+
+  h3 {
+    font-size: 1.45rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="marca">La Biblia: un mundo por descubrir</div>
+  <h1>Una aventura por las Escrituras</h1>
+  <p>Observa · Comprende · Interpreta · Reflexiona</p>
+</header>
+
+<section class="portada">
+  <div class="etiqueta">Primer libro de la Biblia · Pentateuco</div>
+  <h2>Génesis 2</h2>
+  <p class="subtitulo">El ser humano en el jardín de Dios</p>
+  <div class="cita">
+    «El Señor Dios tomó al hombre y lo puso en el jardín de Edén».
+    <br>Génesis 2,15
+  </div>
+  <div class="datos">
+    <span>25 versículos</span>
+    <span>El jardín de Edén</span>
+    <span>Antiguo Testamento</span>
+  </div>
+</section>
+
+<nav class="navegacion">
+  <div class="contenedor">
+    <a href="#observar">Observar</a>
+    <a href="#comprender">Comprender</a>
+    <a href="#interpretar">Interpretar</a>
+    <a href="#reflexionar">Reflexionar</a>
+    <a href="#descubrir">¿Te has fijado?</a>
+    <a href="#actividad">Actividad</a>
+  </div>
+</nav>
+
+<main class="contenedor">
+
+  <section class="seccion" id="observar">
+    <div class="numero">01 · Primer acercamiento</div>
+    <h3>Observar: ¿qué nos cuenta el texto?</h3>
+
+    <p>Génesis 2 presenta la creación desde una perspectiva diferente a la del capítulo anterior. La narración se concentra en el ser humano, la tierra, el jardín de Edén y las relaciones que hacen posible la vida.</p>
+
+    <div class="destacado">
+      <strong>Para comenzar:</strong>
+      Lee Génesis 2,4-25. Observa quién actúa, qué lugares aparecen, qué recibe el ser humano y cuáles son las relaciones que se van formando.
+    </div>
+
+    <h4>El desarrollo del relato</h4>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Pasaje</th>
+            <th>Lo que sucede</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Génesis 2,4-6</td>
+            <td>La tierra y las condiciones iniciales del relato.</td>
+          </tr>
+          <tr>
+            <td>Génesis 2,7</td>
+            <td>Dios forma al ser humano del polvo de la tierra y le comunica el aliento de vida.</td>
+          </tr>
+          <tr>
+            <td>Génesis 2,8-14</td>
+            <td>Dios planta un jardín en Edén y lo llena de árboles y ríos.</td>
+          </tr>
+          <tr>
+            <td>Génesis 2,15-17</td>
+            <td>El ser humano recibe una tarea y un mandamiento.</td>
+          </tr>
+          <tr>
+            <td>Génesis 2,18-20</td>
+            <td>Los animales son presentados al hombre, que les da nombre.</td>
+          </tr>
+          <tr>
+            <td>Génesis 2,21-23</td>
+            <td>Dios crea a la mujer y el hombre la reconoce como alguien de su misma naturaleza.</td>
+          </tr>
+          <tr>
+            <td>Génesis 2,24-25</td>
+            <td>El relato presenta la unión de ambos y concluye con la ausencia de vergüenza.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Personajes y elementos principales</h4>
+    <ul>
+      <li><strong>Dios:</strong> crea, forma, planta, coloca, manda y acompaña.</li>
+      <li><strong>El ser humano:</strong> recibe la vida, una tarea y una responsabilidad.</li>
+      <li><strong>El jardín:</strong> espacio de vida, encuentro y cuidado.</li>
+      <li><strong>Los animales:</strong> forman parte de la creación y son presentados al hombre.</li>
+      <li><strong>La mujer:</strong> aparece como compañía y relación entre iguales.</li>
+    </ul>
+
+    <p><strong>Una observación importante:</strong> el capítulo no se limita a describir cómo comienza la vida humana. También muestra para qué ha sido llamado el ser humano: vivir en relación con Dios, cuidar la creación y encontrarse con los demás.</p>
+  </section>
+
+  <section class="seccion" id="comprender">
+    <div class="numero">02 · Contexto y comprensión</div>
+    <h3>Comprender: el mundo detrás del relato</h3>
+
+    <h4>¿Por qué Génesis 2 presenta otro relato?</h4>
+    <p>Génesis 1,1–2,3 presenta una composición ordenada alrededor de los siete días. Génesis 2,4-25 ofrece otro enfoque narrativo: se detiene en la formación del ser humano, el jardín y las relaciones.</p>
+
+    <p>No estamos ante dos capítulos que deban leerse como si fueran una descripción científica moderna. Son relatos bíblicos con perspectivas y recursos literarios propios, que transmiten enseñanzas fundamentales sobre Dios y la condición humana.</p>
+
+    <h4>¿Qué significa Adán?</h4>
+    <p>El nombre hebreo <em>Adam</em> está relacionado con <em>adamah</em>, que significa tierra o suelo. El relato establece así una relación entre el ser humano y la tierra de la que ha sido formado.</p>
+
+    <p>Esta relación recuerda que la vida humana es recibida. El ser humano no es dueño absoluto de su existencia: vive gracias a Dios y permanece unido a la creación.</p>
+
+    <h4>¿Qué representa el jardín de Edén?</h4>
+    <p>El jardín aparece como un espacio preparado por Dios, con árboles agradables y alimento. Es un lugar donde el ser humano puede vivir, trabajar y cuidar lo recibido.</p>
+
+    <p>El texto menciona también cuatro ríos: Pisón, Guijón, Tigris y Éufrates. La referencia a estos ríos sitúa el relato en un horizonte geográfico y cultural del antiguo Oriente Próximo, aunque la localización exacta de Edén sigue siendo objeto de estudio.</p>
+
+    <h4>¿Quién escribió este relato?</h4>
+    <p>La tradición judía y cristiana relaciona el Pentateuco con Moisés. La investigación bíblica contemporánea estudia también las distintas tradiciones y procesos de composición que dieron forma a estos textos.</p>
+
+    <p>Génesis 2 suele relacionarse con una tradición no sacerdotal, según determinadas propuestas académicas. Esta clasificación es una herramienta de estudio y no permite identificar con certeza a un autor individual.</p>
+
+    <div class="destacado">
+      <strong>Clave de lectura:</strong>
+      el relato utiliza imágenes y expresiones propias de su mundo cultural. Para comprenderlo debemos atender a su lenguaje, su género literario y su mensaje religioso.
+    </div>
+  </section>
+
+  <section class="seccion" id="interpretar">
+    <div class="numero">03 · Mensaje bíblico y teológico</div>
+    <h3>Interpretar: ¿qué nos revela Génesis 2?</h3>
+
+    <h4>1. La vida humana es un don de Dios</h4>
+    <p>El ser humano es formado del polvo de la tierra y recibe de Dios el aliento de vida. La narración expresa la dependencia radical de la criatura respecto de su Creador.</p>
+
+    <p>La vida no es presentada como una conquista autónoma, sino como un don que debe ser acogido y valorado.</p>
+
+    <h4>2. Somos tierra y aliento de vida</h4>
+    <p>La imagen del polvo recuerda nuestra condición limitada y nuestra vinculación con la tierra. El aliento recibido de Dios expresa la vida como regalo divino.</p>
+
+    <p>Esta imagen invita a reconocer al mismo tiempo nuestra fragilidad y nuestra dignidad.</p>
+
+    <h4>3. El trabajo y el cuidado forman parte de nuestra vocación</h4>
+    <p>Dios coloca al hombre en el jardín para cultivarlo y guardarlo. El trabajo aparece como una tarea confiada al ser humano, vinculada al cuidado de la creación.</p>
+
+    <p>La responsabilidad humana no consiste en destruir ni explotar sin medida, sino en cuidar lo que ha recibido.</p>
+
+    <h4>4. La libertad necesita responsabilidad</h4>
+    <p>El mandamiento sobre el árbol del conocimiento del bien y del mal introduce el tema de la libertad y sus límites. El ser humano puede elegir, pero no es la medida absoluta del bien y del mal.</p>
+
+    <p>La libertad encuentra su sentido cuando se vive en relación con Dios y con el bien.</p>
+
+    <h4>5. El ser humano está llamado a la relación</h4>
+    <p>La expresión «no es bueno que el hombre esté solo» introduce una dimensión fundamental de la existencia humana: estamos llamados a vivir en relación.</p>
+
+    <p>La mujer no aparece como un ser inferior, sino como alguien que comparte la misma naturaleza y dignidad. El reconocimiento mutuo expresa una relación de cercanía y reciprocidad.</p>
+
+    <h4>6. Una misma dignidad y una unión profunda</h4>
+    <p>Génesis 2,24 presenta la unión entre el hombre y la mujer como una relación que crea un vínculo profundo. El texto ofrece una referencia fundamental para comprender la comunión y la vida matrimonial.</p>
+
+    <div class="destacado">
+      <strong>Una precisión importante:</strong>
+      la expresión «una ayuda adecuada» no significa una persona subordinada. El texto presenta a alguien que corresponde al ser humano, que está frente a él y comparte su condición. La relación se funda en la reciprocidad.
+    </div>
+  </section>
+
+  <section class="seccion" id="reflexionar">
+    <div class="numero">04 · La Palabra en nuestra vida</div>
+    <h3>Reflexionar: ¿qué significa para nosotros?</h3>
+
+    <p>Génesis 2 nos invita a mirar nuestra existencia desde cuatro relaciones fundamentales: con Dios, con nosotros mismos, con la creación y con los demás.</p>
+
+    <div class="reflexion">
+      <strong>Para meditar:</strong>
+      <ol>
+        <li>¿Reconozco mi vida como un don recibido de Dios?</li>
+        <li>¿Cómo cuido la tierra y los bienes que me han sido confiados?</li>
+        <li>¿Vivo mi libertad con responsabilidad?</li>
+        <li>¿Cómo construyo relaciones de respeto, cercanía y reciprocidad?</li>
+        <li>¿Sé reconocer que necesito de los demás?</li>
+      </ol>
+    </div>
+
+    <h4>Una invitación concreta</h4>
+    <p>Durante esta semana, realiza una acción concreta de cuidado: protege algo de la naturaleza, acompaña a una persona que lo necesite o dedica tiempo a fortalecer una relación importante.</p>
+
+    <p>La fe en Dios creador también se expresa en la manera como tratamos la vida y a quienes nos rodean.</p>
+  </section>
+
+  <section class="seccion" id="descubrir">
+    <div class="numero">05 · Pequeños detalles, grandes descubrimientos</div>
+    <h3>¿Te has fijado?</h3>
+
+    <p>Hay detalles de Génesis 2 que pueden pasar inadvertidos cuando leemos rápidamente.</p>
+
+    <div class="destacado">
+      <strong>El ser humano recibe una tarea antes de recibir una compañía.</strong>
+      <p>En Génesis 2,15 Dios coloca al hombre en el jardín para cultivarlo y guardarlo. La responsabilidad de cuidar la creación aparece desde el comienzo de su vida en Edén.</p>
+    </div>
+
+    <h4>El nombre de los animales</h4>
+    <p>En Génesis 2,19-20 el hombre da nombre a los animales. En el mundo bíblico, nombrar puede expresar reconocimiento, conocimiento y responsabilidad. El ser humano observa y distingue las criaturas, pero no encuentra entre ellas alguien que corresponda plenamente a su condición.</p>
+
+    <h4>Una expresión que cambia el relato</h4>
+    <p>Hasta ese momento se ha hablado de la relación entre Dios y el hombre, y de su relación con el jardín. En Génesis 2,18 aparece una afirmación decisiva: no es bueno que el hombre esté solo.</p>
+
+    <p>La creación de la mujer introduce la relación interpersonal como dimensión esencial de la existencia humana.</p>
+
+    <h4>El árbol del conocimiento</h4>
+    <p>El texto menciona dos árboles de manera especial: el árbol de la vida y el árbol del conocimiento del bien y del mal. No debemos reducir este último a una explicación simplista ni identificarlo automáticamente con un árbol de una especie concreta.</p>
+
+    <p>Su presencia prepara el desarrollo del relato siguiente, Génesis 3, donde se aborda la desobediencia y sus consecuencias.</p>
+
+    <h4>Conexiones con otros textos bíblicos</h4>
+    <ul>
+      <li><strong>Salmo 8:</strong> la dignidad y responsabilidad del ser humano.</li>
+      <li><strong>Salmo 104:</strong> la vida y las obras de Dios en la creación.</li>
+      <li><strong>Sabiduría 9,1-3:</strong> Dios concede al ser humano responsabilidad sobre sus obras.</li>
+      <li><strong>Marcos 10,6-9:</strong> Jesús recuerda el relato de la creación al hablar de la unión matrimonial.</li>
+      <li><strong>1 Corintios 15,45:</strong> san Pablo relaciona a Adán con Cristo.</li>
+      <li><strong>Apocalipsis 22,1-2:</strong> el río de agua de vida y el árbol de la vida.</li>
+    </ul>
+  </section>
+
+  <section class="seccion" id="actividad">
+    <div class="numero">06 · Comprueba lo aprendido</div>
+    <h3>Actividad: ¿cuánto has descubierto?</h3>
+
+    <p>Selecciona una respuesta para cada pregunta y comprueba tus conocimientos.</p>
+
+    <form id="quiz">
+
+      <div class="pregunta">
+        <p>1. ¿De qué forma Dios al ser humano según Génesis 2,7?</p>
+        <label><input type="radio" name="p1" value="a"> De una piedra del jardín</label>
+        <label><input type="radio" name="p1" value="b"> Del polvo de la tierra</label>
+        <label><input type="radio" name="p1" value="c"> De un árbol del Edén</label>
+      </div>
+
+      <div class="pregunta">
+        <p>2. ¿Qué tarea recibe el ser humano en el jardín?</p>
+        <label><input type="radio" name="p2" value="a"> Cultivarlo y guardarlo</label>
+        <label><input type="radio" name="p2" value="b"> Abandonarlo</label>
+        <label><input type="radio" name="p2" value="c"> Destruir sus árboles</label>
+      </div>
+
+      <div class="pregunta">
+        <p>3. ¿Qué afirmación introduce la necesidad de una compañía?</p>
+        <label><input type="radio" name="p3" value="a"> Todo estaba terminado</label>
+        <label><input type="radio" name="p3" value="b"> Los animales eran malos</label>
+        <label><input type="radio" name="p3" value="c"> No es bueno que el hombre esté solo</label>
+      </div>
+
+      <div class="pregunta">
+        <p>4. ¿Qué expresa Génesis 2,24?</p>
+        <label><input type="radio" name="p4" value="a"> La separación definitiva</label>
+        <label><input type="radio" name="p4" value="b"> La unión profunda entre el hombre y la mujer</label>
+        <label><input type="radio" name="p4" value="c"> La desaparición del jardín</label>
+      </div>
+
+      <button class="boton" type="button" onclick="corregir()">Comprobar respuestas</button>
+      <button class="boton" type="reset" onclick="limpiarResultado()">Volver a intentar</button>
+    </form>
+
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="seccion">
+    <div class="numero">Para seguir descubriendo</div>
+    <h3>La Biblia se comprende en su conjunto</h3>
+
+    <p>Génesis 2 nos presenta al ser humano como criatura de Dios, llamado a vivir, cuidar y relacionarse. Este relato prepara la lectura de Génesis 3, donde descubriremos cómo se rompe la armonía de esas relaciones.</p>
+
+    <h4>Fuentes para profundizar</h4>
+    <ul>
+      <li><strong>Biblia:</strong> Génesis 
