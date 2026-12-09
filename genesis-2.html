@@ -585,59 +585,119 @@ footer a {
 
     <p>Selecciona una respuesta para cada pregunta y comprueba tus conocimientos.</p>
 
-    <form id="quiz">
+<form id="quiz">
+  <div class="pregunta">
+    <p>1. ¿Cómo formó Dios al ser humano según Génesis 2,7?</p>
+    <label><input type="radio" name="p1" value="a"> De una piedra del jardín</label>
+    <label><input type="radio" name="p1" value="b"> Del polvo de la tierra</label>
+    <label><input type="radio" name="p1" value="c"> De un árbol del Edén</label>
+  </div>
 
-      <div class="pregunta">
-        <p>1. ¿De qué forma Dios al ser humano según Génesis 2,7?</p>
-        <label><input type="radio" name="p1" value="a"> De una piedra del jardín</label>
-        <label><input type="radio" name="p1" value="b"> Del polvo de la tierra</label>
-        <label><input type="radio" name="p1" value="c"> De un árbol del Edén</label>
-      </div>
+  <div class="pregunta">
+    <p>2. ¿Qué tarea recibió el ser humano en el jardín?</p>
+    <label><input type="radio" name="p2" value="a"> Cultivarlo y guardarlo</label>
+    <label><input type="radio" name="p2" value="b"> Abandonarlo</label>
+    <label><input type="radio" name="p2" value="c"> Destruir sus árboles</label>
+  </div>
 
-      <div class="pregunta">
-        <p>2. ¿Qué tarea recibe el ser humano en el jardín?</p>
-        <label><input type="radio" name="p2" value="a"> Cultivarlo y guardarlo</label>
-        <label><input type="radio" name="p2" value="b"> Abandonarlo</label>
-        <label><input type="radio" name="p2" value="c"> Destruir sus árboles</label>
-      </div>
+  <div class="pregunta">
+    <p>3. ¿Qué afirmación introduce la necesidad de una compañía?</p>
+    <label><input type="radio" name="p3" value="a"> Todo estaba terminado</label>
+    <label><input type="radio" name="p3" value="b"> Los animales eran malos</label>
+    <label><input type="radio" name="p3" value="c"> No es bueno que el hombre esté solo</label>
+  </div>
 
-      <div class="pregunta">
-        <p>3. ¿Qué afirmación introduce la necesidad de una compañía?</p>
-        <label><input type="radio" name="p3" value="a"> Todo estaba terminado</label>
-        <label><input type="radio" name="p3" value="b"> Los animales eran malos</label>
-        <label><input type="radio" name="p3" value="c"> No es bueno que el hombre esté solo</label>
-      </div>
+  <div class="pregunta">
+    <p>4. ¿Qué expresa Génesis 2,24?</p>
+    <label><input type="radio" name="p4" value="a"> La separación definitiva</label>
+    <label><input type="radio" name="p4" value="b"> La unión profunda entre el hombre y la mujer</label>
+    <label><input type="radio" name="p4" value="c"> La desaparición del jardín</label>
+  </div>
 
-      <div class="pregunta">
-        <p>4. ¿Qué expresa Génesis 2,24?</p>
-        <label><input type="radio" name="p4" value="a"> La separación definitiva</label>
-        <label><input type="radio" name="p4" value="b"> La unión profunda entre el hombre y la mujer</label>
-        <label><input type="radio" name="p4" value="c"> La desaparición del jardín</label>
-      </div>
+  <button class="boton" type="button" onclick="corregir()">Comprobar respuestas</button>
+  <button class="boton" type="reset" onclick="limpiarResultado()">Volver a intentar</button>
+</form>
 
-      <button class="boton" type="button" onclick="corregir()">Comprobar respuestas</button>
-      <button class="boton" type="reset" onclick="limpiarResultado()">Volver a intentar</button>
-    </form>
+<div id="resultado" aria-live="polite"></div>
+</section>
 
-    <div id="resultado" aria-live="polite"></div>
-  </section>
+<section class="seccion">
+  <div class="numero">Para seguir descubriendo</div>
+  <h3>La Biblia se comprende en su conjunto</h3>
 
-  <section class="seccion">
-    <div class="numero">Para seguir descubriendo</div>
-    <h3>La Biblia se comprende en su conjunto</h3>
+  <p>Génesis 2 nos presenta al ser humano como criatura de Dios, llamado a vivir, cuidar y relacionarse. Este relato prepara la lectura de Génesis 3, donde descubriremos cómo se rompe la armonía de esas relaciones.</p>
 
-    <p>Génesis 2 nos presenta al ser humano como criatura de Dios, llamado a vivir, cuidar y relacionarse. Este relato prepara la lectura de Génesis 3, donde descubriremos cómo se rompe la armonía de esas relaciones.</p>
-
-    <h4>Fuentes para profundizar</h4>
-    <ul>
-      
-<li><strong>Biblia:</strong> Génesis 2,4-25.</li>
-<li><strong>Concilio Vaticano II:</strong> Dei Verbum, 12.</li>
-<li><strong>Catecismo de la Iglesia Católica:</strong> 355-379.</li>
-<li><strong>Para continuar:</strong> Génesis 3.</li>
-    </ul>
-  </section>
+  <h4>Fuentes para profundizar</h4>
+  <ul>
+    <li><strong>Biblia:</strong> Génesis 2,4-25.</li>
+    <li><strong>Concilio Vaticano II:</strong> Dei Verbum, 12.</li>
+    <li><strong>Catecismo de la Iglesia Católica:</strong> 355-379.</li>
+    <li><strong>Para continuar:</strong> Génesis 3.</li>
+  </ul>
+</section>
 </main>
+
+<footer>
+  <p><strong>La Biblia: un mundo por descubrir</strong></p>
+  <p>Una aventura por las Escrituras</p>
+  <p><a href="index.html">← Volver a la página principal</a></p>
+  <p>Observa · Comprende · Interpreta · Reflexiona</p>
+</footer>
+  
+<script>
+function corregir() {
+  const respuestas = {
+    p1: "b",
+    p2: "a",
+    p3: "c",
+    p4: "b"
+  };
+
+  let correctas = 0;
+  let faltantes = 0;
+
+  for (const pregunta in respuestas) {
+    const seleccionada = document.querySelector(
+      'input[name="' + pregunta + '"]:checked'
+    );
+
+    if (!seleccionada) {
+      faltantes++;
+    } else if (seleccionada.value === respuestas[pregunta]) {
+      correctas++;
+    }
+  }
+
+  const resultado = document.getElementById("resultado");
+  resultado.style.display = "block";
+
+  if (faltantes > 0) {
+    resultado.innerHTML =
+      "<strong>Faltan respuestas.</strong><p>Responde todas las preguntas antes de comprobar.</p>";
+    return;
+  }
+
+  let mensaje;
+
+  if (correctas === 4) {
+    mensaje = "¡Excelente! Has respondido correctamente todas las preguntas.";
+  } else if (correctas >= 2) {
+    mensaje = "¡Buen trabajo! Sigue profundizando en el capítulo.";
+  } else {
+    mensaje = "Continúa estudiando el texto y vuelve a intentarlo.";
+  }
+
+  resultado.innerHTML =
+    "<strong>Resultado: " + correctas + " de 4 respuestas correctas.</strong><p>" +
+    mensaje + "</p>";
+}
+
+function limpiarResultado() {
+  const resultado = document.getElementById("resultado");
+  resultado.style.display = "none";
+  resultado.innerHTML = "";
+}
+</script>
 
 <footer>
   <p><strong>La Biblia: un mundo por descubrir</strong></p>
